@@ -1,5 +1,16 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home/Home';
+import Login from './pages/Auth/Login';
+import Signup from './pages/Auth/Signup';
+import Dashboard from './pages/Dashboard/Dashboard'; // Add this import
+import Marketplace from './pages/Marketplace/Marketplace';
+import AICoach from './pages/AICoach/AICoach';
+import Community from './pages/Community/Community';
+import Weather from './pages/Weather/Weather';
+import Learning from './pages/Learning/Learning';
+import Grants from './pages/Grants/Grants';
+import Profile from './pages/Profile/Profile';
 
 function App() {
   return (
@@ -44,8 +55,22 @@ function App() {
         }
       `}</style>
 
-      {/* Main App Content */}
-      <Home />
+      {/* Main App Content with Router */}
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/ai-coach" element={<AICoach />} />
+          <Route path="/community" element={<Community />} />
+          <Route path="/weather" element={<Weather />} />
+          <Route path="/learning" element={<Learning />} />
+          <Route path="/grants" element={<Grants />} />
+          <Route path="/profile" element={<Profile />} />
+        </Routes>
+      </Router>
     </div>
   );
 }

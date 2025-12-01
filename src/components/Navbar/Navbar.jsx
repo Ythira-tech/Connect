@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom'; // Add this import
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,14 +25,16 @@ const Navbar = () => {
           
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-lg">🌱</span>
-            </div>
-            <span className={`text-xl font-bold transition-colors duration-300 ${
-              isScrolled ? 'text-green-700' : 'text-white'
-            }`}>
-              AgriSphere
-            </span>
+            <Link to="/" className="flex items-center space-x-2">
+              <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                <span className="text-white font-bold text-lg">🌱</span>
+              </div>
+              <span className={`text-xl font-bold transition-colors duration-300 ${
+                isScrolled ? 'text-green-700' : 'text-white'
+              }`}>
+                AgriSphere
+              </span>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
@@ -53,16 +56,22 @@ const Navbar = () => {
 
           {/* Auth Buttons - Desktop */}
           <div className="hidden lg:flex items-center space-x-4">
-            <button className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-              isScrolled
-                ? 'text-green-600 hover:text-green-700 border border-green-600 hover:border-green-700'
-                : 'text-white hover:text-green-200 border border-white hover:border-green-200'
-            }`}>
+            <Link 
+              to="/login"
+              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                isScrolled
+                  ? 'text-green-600 hover:text-green-700 border border-green-600 hover:border-green-700'
+                  : 'text-white hover:text-green-200 border border-white hover:border-green-200'
+              }`}
+            >
               Login
-            </button>
-            <button className="px-6 py-2 bg-green-500 text-white rounded-full font-medium hover:bg-green-600 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-200">
+            </Link>
+            <Link 
+              to="/signup"
+              className="px-6 py-2 bg-green-500 text-white rounded-full font-medium hover:bg-green-600 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-200"
+            >
               Sign Up Free
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -100,16 +109,24 @@ const Navbar = () => {
               </a>
             ))}
             <div className="pt-4 border-t border-green-200/30">
-              <button className={`w-full text-center py-2 rounded-lg font-medium mb-2 ${
-                isScrolled
-                  ? 'text-green-600 border border-green-600'
-                  : 'text-white border border-white'
-              }`}>
+              <Link 
+                to="/login"
+                className={`w-full text-center py-2 rounded-lg font-medium mb-2 block ${
+                  isScrolled
+                    ? 'text-green-600 border border-green-600'
+                    : 'text-white border border-white'
+                }`}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
                 Login
-              </button>
-              <button className="w-full text-center py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition-colors">
+              </Link>
+              <Link 
+                to="/signup"
+                className="w-full text-center py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition-colors block"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
                 Sign Up Free
-              </button>
+              </Link>
             </div>
           </div>
         </div>
